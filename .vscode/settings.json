@@ -1,0 +1,9 @@
+{
+  "tailwindCSS.experimental.configFile": "apps/web/src/styles/globals.css",
+  "tailwindCSS.experimental.classRegex": [
+    ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
+    ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
+  ],
+  "tailwindCSS.classFunctions": ["cva", "cx"],
+  "js/ts.tsdk.path": "node_modules/typescript/lib"
+}
