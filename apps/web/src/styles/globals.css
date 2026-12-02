@@ -1,1 +1,16 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-surface: var(--color-white);
+  --color-accent: #080808;
+  --color-accent-hover: #262626;
+  --color-on-accent: var(--color-white);
+  --color-control-border: #d4d4d4;
+  --color-control-focus-border: #262626;
+  --color-control-hover: #e5e5e5;
+  --color-focus-ring: #595959;
+  --color-placeholder: #6b6b6b;
+  --color-muted: var(--color-neutral-600);
+  --color-divider: #dedede;
+  --color-row-highlight: #f2f2f2;
+}
