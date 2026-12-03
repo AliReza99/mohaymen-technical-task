@@ -1,5 +1,5 @@
+import { Button } from '@workspace/ui';
 import { Pencil, Trash } from 'lucide-react';
-import { Button } from '../Button';
 
 type TodoActionsProps = {
   title: string;

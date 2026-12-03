@@ -1,8 +1,7 @@
+import { Button, Input } from '@workspace/ui';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
-import { Button } from '../Button';
-import { Input } from '../Input';
 
 type AddTodoProps = {
   disabled: boolean;
