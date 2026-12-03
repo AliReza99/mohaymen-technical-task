@@ -1,8 +1,37 @@
+import { federation } from '@module-federation/vite';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 
-export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  resolve: { tsconfigPaths: true },
+const port = 3000;
+
+export default defineConfig(({ mode }) => {
+  const { VITE_TODO_FORM_REMOTE_URL } = loadEnv(mode, import.meta.dirname);
+
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      federation({
+        name: 'host',
+        hostInitInjectLocation: 'entry',
+        dts: false,
+        remotes: {
+          todoForm: {
+            name: 'todoForm',
+            type: 'module',
+            entry: VITE_TODO_FORM_REMOTE_URL || 'http://localhost:3001/remoteEntry.js',
+          },
+        },
+        shareStrategy: 'loaded-first',
+        shared: {
+          react: { singleton: true },
+          'react/': { singleton: true },
+        },
+      }),
+    ],
+    resolve: { tsconfigPaths: true },
+    server: { port, strictPort: true },
+    preview: { port, strictPort: true },
+  };
 });

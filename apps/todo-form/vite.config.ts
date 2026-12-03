@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-const port = 5174;
+const port = 3001;
 
 export default defineConfig({
   plugins: [

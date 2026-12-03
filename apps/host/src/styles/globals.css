@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@workspace/ui/theme.css';
+@source '../../../todo-form/src/components';
 
 @theme {
   --color-muted: var(--color-neutral-600);

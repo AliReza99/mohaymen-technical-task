@@ -4,7 +4,7 @@ import { AddTodo } from './components/AddTodo';
 import { EditTodo } from './components/EditTodo';
 import './styles.css';
 
-const hostUrl = import.meta.env.VITE_HOST_URL || 'http://localhost:5173/';
+const hostUrl = import.meta.env.VITE_HOST_URL || 'http://localhost:3000/';
 
 function TodoFormPreview() {
   const [todo, setTodo] = useState({ title: 'Example todo', revision: 0 });

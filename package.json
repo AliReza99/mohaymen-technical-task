@@ -9,8 +9,8 @@
   },
   "scripts": {
     "dev": "pnpm -r --parallel dev",
-    "build": "pnpm --filter @workspace/host build",
-    "preview": "pnpm --filter @workspace/host preview",
+    "build": "pnpm -r build",
+    "preview": "pnpm -r --parallel preview",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "eslint",
