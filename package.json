@@ -8,9 +8,9 @@
     "node": "^22.22.0 || >=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @workspace/web dev",
-    "build": "pnpm --filter @workspace/web build",
-    "preview": "pnpm --filter @workspace/web preview",
+    "dev": "pnpm --filter @workspace/host dev",
+    "build": "pnpm --filter @workspace/host build",
+    "preview": "pnpm --filter @workspace/host preview",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "eslint",

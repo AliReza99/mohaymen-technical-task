@@ -1,5 +1,5 @@
 {
-  "tailwindCSS.experimental.configFile": "apps/web/src/styles/globals.css",
+  "tailwindCSS.experimental.configFile": "apps/host/src/styles/globals.css",
   "tailwindCSS.experimental.classRegex": [
     ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
     ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]

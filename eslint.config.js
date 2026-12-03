@@ -13,7 +13,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['apps/web/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
+    files: ['apps/host/src/**/*.{ts,tsx}', 'packages/*/src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser },
   }
