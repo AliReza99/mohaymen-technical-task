@@ -10,7 +10,7 @@ type TodoProps = {
 export function Todo({ title, checked, disabled, onToggle }: TodoProps) {
   return (
     <Checkbox checked={checked} disabled={disabled} onChange={onToggle}>
-      <span className="wrap-anywhere peer-checked:line-through">{title}</span>
+      <span className="wrap-anywhere peer-checked:line-through select-none">{title}</span>
     </Checkbox>
   );
 }
