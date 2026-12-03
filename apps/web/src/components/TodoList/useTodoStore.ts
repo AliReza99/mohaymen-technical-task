@@ -48,4 +48,11 @@ export const useTodoStore = createStore({
       }));
     },
   }),
+  // store setup to share the data across tabs and persist in localstorage
+  name: 'todos',
+  enableTabsStateSharing: true,
+  persist: {
+    type: 'local',
+    name: 'todos',
+  },
 });
