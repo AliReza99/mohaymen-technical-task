@@ -12,6 +12,7 @@
     "build": "pnpm -r build",
     "verify-build": "pnpm build && node verify-build.mjs apps/host/dist apps/todo-form/dist",
     "preview": "pnpm -r --parallel preview",
+    "test": "pnpm build && playwright test",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "eslint",
@@ -20,6 +21,7 @@
     "pre-commit": "pnpm format:check && pnpm lint && pnpm typecheck"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.0.0",
