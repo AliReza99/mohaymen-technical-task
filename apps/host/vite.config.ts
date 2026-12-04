@@ -16,6 +16,7 @@ export default defineConfig(({ mode }) => {
         name: 'host',
         hostInitInjectLocation: 'entry',
         dts: false,
+        dev: { remoteHmr: 'full-reload' },
         remotes: {
           todoForm: {
             name: 'todoForm',

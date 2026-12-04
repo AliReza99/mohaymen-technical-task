@@ -13,6 +13,7 @@ export default defineConfig({
       name: 'todoForm',
       filename: 'remoteEntry.js',
       hostInitInjectLocation: 'entry',
+      dev: { remoteHmr: 'full-reload' },
       exposes: {
         './AddTodo': './src/components/AddTodo/index.ts',
         './EditTodo': './src/components/EditTodo/index.ts',
