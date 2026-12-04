@@ -1,52 +1,18 @@
-import { Button, Input } from '@workspace/ui';
-import { Check, X } from 'lucide-react';
-import { useState } from 'react';
-import type { SubmitEvent } from 'react';
+import { lazy, Suspense } from 'react';
+import type { ComponentProps } from 'react';
+import { ErrorBoundary } from '../ErrorBoundary';
+import { EditTodoError, EditTodoSkeleton } from './EditTodoFallbacks';
 
-type EditTodoProps = {
-  initialTitle: string;
-  onSave: (title: string) => void;
-  onCancel: () => void;
-};
+const RemoteEditTodo = lazy(() =>
+  import('todoForm/EditTodo').then(({ EditTodo }) => ({ default: EditTodo }))
+);
 
-export function EditTodo({ initialTitle, onSave, onCancel }: EditTodoProps) {
-  const [title, setTitle] = useState(initialTitle);
-
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    const trimmedTitle = title.trim();
-    if (!trimmedTitle) return;
-
-    onSave(trimmedTitle);
-  }
-
+export function EditTodo(props: ComponentProps<typeof RemoteEditTodo>) {
   return (
-    <form
-      className="flex w-full items-center gap-2"
-      onSubmit={handleSubmit}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') onCancel();
-      }}
-    >
-      <label className="sr-only" htmlFor="edit-todo">
-        Edit todo
-      </label>
-      <Input
-        autoFocus
-        id="edit-todo"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        required
-      />
-      <div className="flex flex-none gap-2">
-        <Button variant="primary" type="submit" aria-label="Save todo" title="Save">
-          <Check aria-hidden="true" />
-        </Button>
-        <Button variant="outline" aria-label="Cancel" title="Cancel" onClick={onCancel}>
-          <X aria-hidden="true" />
-        </Button>
-      </div>
-    </form>
+    <ErrorBoundary fallback={<EditTodoError onCancel={props.onCancel} />}>
+      <Suspense fallback={<EditTodoSkeleton onCancel={props.onCancel} />}>
+        <RemoteEditTodo {...props} />
+      </Suspense>
+    </ErrorBoundary>
   );
 }

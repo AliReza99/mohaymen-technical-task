@@ -1,5 +1,5 @@
 import { TodoItem } from '../TodoItem';
-import { AddTodo } from './AddTodo';
+import { AddTodo } from '../AddTodo';
 import { useTodoStore } from './useTodoStore';
 
 export function TodoList() {
