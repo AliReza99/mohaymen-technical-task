@@ -44,10 +44,10 @@ function TodoFormPreview() {
   );
 }
 
-const root = document.getElementById('root');
+const root = document.getElementById('todo-form-app');
 
 if (!root) {
-  throw new Error('Missing the "root" element');
+  throw new Error('Missing the "todo-form-app" element');
 }
 
 createRoot(root).render(
