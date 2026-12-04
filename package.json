@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "pnpm -r --parallel dev",
     "build": "pnpm -r build",
+    "verify-build": "pnpm build && node verify-build.mjs apps/host/dist apps/todo-form/dist",
     "preview": "pnpm -r --parallel preview",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
