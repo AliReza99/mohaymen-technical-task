@@ -1,7 +1,3 @@
-let nextId = 1;
-
 export function generateId(): string {
-  const id = String(nextId);
-  nextId += 1;
-  return id;
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
